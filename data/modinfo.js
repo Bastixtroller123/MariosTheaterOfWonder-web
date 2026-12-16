@@ -14,9 +14,10 @@ const MOD_INFO = {
       name: "Xagst3er",
       role: "Director",
       quote: "stay hard son",
-      avatar: "assets/images/credits/xag_icon.png",
+      avatar: "assets/images/credits/xag.png",
       links: [
         { label: "YouTube", url: "https://www.youtube.com/@xaggy726" }
+        { label: "Twitter/X", url: "https://x.com/Xag_thegoat" }
       ]
     },
     {
