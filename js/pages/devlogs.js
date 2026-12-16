@@ -1,5 +1,3 @@
-// Pagina Devlogs (carga desde la API de Google Apps Script)
-
 function renderBlocks(blocks) {
   return (blocks || []).map(b => {
     if (b.type === "image" && typeof b.src === "string" && b.src.startsWith("data:image/")) {
@@ -25,17 +23,14 @@ let allDevlogs = [];
 let currentFilter = "all";
 let currentSection = DEVLOG_SECTIONS[0].id;
 
-// Joke: el script marca category = "joke" cuando la palabra JOKE esta arriba del todo del devlog
 function isJoke(log) {
   return String(log.category || "").toLowerCase() === "joke";
 }
 
-// Video: cualquier devlog con un link de YouTube valido
 function hasVideo(log) {
   return (log.blocks || []).some(b => b.type === "youtube" && getYouTubeEmbedUrl(b.url));
 }
 
-// Devlogs = todo menos jokes | Jokes = solo jokes | Videos = no-jokes con YouTube
 function inSection(log, section) {
   if (section === "jokes") return isJoke(log);
   if (isJoke(log)) return false;
@@ -68,7 +63,7 @@ function displayDevlogs() {
     return;
   }
 
-  filtered.forEach((log) => {
+  filtered.forEach(log => {
     const article = document.createElement("article");
     article.className = "post";
 
@@ -113,7 +108,6 @@ function setupFilters() {
   const filtersContainer = document.getElementById("devlog-filters");
   if (!filtersContainer) return;
 
-  // autores de la seccion actual; si el autor elegido no tiene nada aqui, vuelve a "All"
   const authors = Array.from(new Set(sectionLogs().map(log => log.author).filter(Boolean)));
   if (currentFilter !== "all" && !authors.some(a => String(a).toLowerCase() === currentFilter.toLowerCase())) {
     currentFilter = "all";
@@ -153,6 +147,9 @@ async function renderDevlogs() {
     }
 
     allDevlogs = logs.sort((a, b) => parseDate(a.date) - parseDate(b.date));
+    if (typeof markSectionSeen === "function") {
+      markSectionSeen("devlogs", allDevlogs);
+    }
 
     setupSections();
     setupFilters();

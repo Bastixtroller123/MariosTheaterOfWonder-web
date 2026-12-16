@@ -26,8 +26,10 @@
   opacity: 0.7;
 }
 
-.dl-btn:hover {
-  background: #ffeb3b;
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #ff0055;
+@media (hover: hover) {
+  .dl-btn:hover {
+    background: #ffeb3b;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #ff0055;
+  }
 }

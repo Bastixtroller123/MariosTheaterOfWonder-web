@@ -6,7 +6,13 @@ let dragStartX = 0;
 let currentLogoOffset = 0;
 
 function getMaxDragRange() {
-  return Math.min(window.innerWidth / 2.5, 400);
+  const base = Math.min(window.innerWidth / 2.5, 400);
+  const logoEl = document.getElementById("draggable-logo");
+  if (!logoEl || !logoEl.offsetWidth) return base;
+  // en pantallas angostas el logo no debe salirse de la pantalla:
+  // como mucho puede sobresalir un 15% de su ancho por cada lado
+  const room = (window.innerWidth - logoEl.offsetWidth) / 2 + logoEl.offsetWidth * 0.15;
+  return Math.max(20, Math.min(base, room));
 }
 
 function getSunTimes(date, lat) {
@@ -121,8 +127,19 @@ const logo = document.querySelector(".logo");
 function scaleLogo() {
   if (logo && logo.naturalWidth) {
     logo.style.width = logo.naturalWidth * SCALE + "px";
+    updateDayNightCycle(); // recalcula la posicion ahora que el logo ya tiene su tamano final
   }
 }
+
+window.addEventListener("resize", () => {
+  if (userInteractedWithLogo) {
+    const maxRange = getMaxDragRange();
+    currentLogoOffset = Math.max(-maxRange, Math.min(maxRange, currentLogoOffset));
+    applyLogoTransform();
+  } else {
+    updateDayNightCycle();
+  }
+});
 if (logo && logo.complete && logo.naturalWidth) {
   scaleLogo();
   setupLogoSlider();

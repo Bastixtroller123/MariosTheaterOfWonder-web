@@ -58,3 +58,63 @@ function formatDate(s) {
     ? { dateStyle: "medium", timeStyle: "short" }
     : { dateStyle: "medium" });
 }
+
+function lowerFontDots(root = document.body) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !/[.…]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (parent.closest("script, style, .glyph-dot")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(node => {
+    const frag = document.createDocumentFragment();
+    const parts = node.nodeValue.split(/([.…]+)/g);
+    parts.forEach(part => {
+      if (!part) return;
+      if (/^[.…]+$/.test(part)) {
+        const span = document.createElement("span");
+        span.className = "glyph-dot";
+        span.textContent = part;
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    if (node.parentNode) {
+      node.parentNode.replaceChild(frag, node);
+    }
+  });
+}
+
+function startAutoLowerDots() {
+  if (!document.body) return;
+  lowerFontDots(document.body);
+
+  const observer = new MutationObserver(mutations => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          lowerFontDots(node);
+        } else if (node.nodeType === Node.TEXT_NODE && /[.…]/.test(node.nodeValue || "")) {
+          lowerFontDots(node.parentElement || document.body);
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startAutoLowerDots, { once: true });
+} else {
+  startAutoLowerDots();
+}

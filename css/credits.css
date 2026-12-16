@@ -15,9 +15,11 @@
   box-shadow: 5px 5px 0px #6d7bd6;
 }
 
-.credit-card:hover {
-  transform: scale(1.01);
-  box-shadow: 7px 7px 0px #ffffff;
+@media (hover: hover) {
+  .credit-card:hover {
+    transform: scale(1.01);
+    box-shadow: 7px 7px 0px #ffffff;
+  }
 }
 
 .credit-header {
@@ -39,12 +41,14 @@
 }
 
 .credit-titles {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
 .credit-name {
+  overflow-wrap: anywhere;
   color: #ffcc00;
   font-weight: bold;
   font-size: 1.25rem;
