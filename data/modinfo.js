@@ -16,7 +16,7 @@ const MOD_INFO = {
       quote: "stay hard son",
       avatar: "assets/images/credits/xag.png",
       links: [
-        { label: "YouTube", url: "https://www.youtube.com/@xaggy726" }
+        { label: "YouTube", url: "https://www.youtube.com/@xaggy726" },
         { label: "Twitter/X", url: "https://x.com/Xag_thegoat" }
       ]
     },
