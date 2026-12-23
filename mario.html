@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>you found dancing mario!!!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap">
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      background: #f0f url("https://media.tenor.com/a_QQftXaJXgAAAAM/rainbow-background.gif") repeat;
+      font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      padding: 3vh 10px 0;
+      font-size: clamp(32px, 7vw, 90px);
+      color: #ff0;
+      text-shadow: 3px 3px 0 #f00, 6px 6px 0 #00f;
+      animation: blink 0.6s step-end infinite;
+    }
+    img { image-rendering: pixelated; }
+    .main {
+      margin-top: auto;
+      width: min(300px, 56vw);
+      max-height: 55vh;
+      object-fit: contain;
+      object-position: bottom;
+    }
+    .mini { position: fixed; height: min(22vh, 20vw); }
+    .a { left: 2vw; bottom: 4vh; }
+    .b { right: 2vw; bottom: 4vh; }
+    .c { left: 12vw; bottom: 34vh; }
+    .d { right: 12vw; bottom: 34vh; }
+    @media (max-width: 600px) {
+      .c { left: 2vw; }
+      .d { right: 2vw; }
+    }
+    @keyframes blink { 50% { color: #0f0; } }
+    @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+  </style>
+</head>
+<body>
+  <!-- this is dancing mario, I hope you enjoyed!!!11!! -->
+  <h1>you found dancing mario!!!</h1>
+  <img class="mini a" src="https://media.tenor.com/Tamw_vsuR3oAAAAM/mario-dance-moves.gif" alt="">
+  <img class="mini b" src="https://media.tenor.com/77TxJYKI-WwAAAAM/mario-dance.gif" alt="">
+  <img class="mini c" src="https://media.tenor.com/77TxJYKI-WwAAAAM/mario-dance.gif" alt="">
+  <img class="mini d" src="https://media.tenor.com/Tamw_vsuR3oAAAAM/mario-dance-moves.gif" alt="">
+  <img class="main" src="https://i.pinimg.com/originals/62/30/44/62304440b57c33c57229a40bc49d75ca.gif" alt="Mario">
+</body>
+</html>
