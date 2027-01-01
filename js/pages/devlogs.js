@@ -12,6 +12,10 @@ function renderBlocks(blocks) {
     if (b.type === "spacer") {
       return `<div class="post-gap"></div>`;
     }
+    const tweetId = b.type === "text" ? getTweetId(b.value) : "";
+    if (tweetId) {
+      return `<div class="tweet-slot" data-id="${tweetId}"><a href="${esc(b.value)}" target="_blank" rel="noopener">${esc(b.value)}</a></div>`;
+    }
     if (b.type === "text") {
       return `<p class="${b.list ? "post-li" : ""}">${esc(b.value)}</p>`;
     }
@@ -84,6 +88,8 @@ function displayDevlogs() {
 
     container.appendChild(article);
   });
+
+  loadTweets(container);
 }
 
 function setupSections() {

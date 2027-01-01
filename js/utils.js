@@ -118,3 +118,28 @@ if (document.readyState === "loading") {
 } else {
   startAutoLowerDots();
 }
+
+function getTweetId(text) {
+  const m = String(text || "").trim().match(
+    /^https?:\/\/(?:www\.|mobile\.)?(?:twitter|x)\.com\/\w+\/status\/(\d+)(?:[\/?#]\S*)?$/i
+  );
+  return m ? m[1] : "";
+}
+
+function loadTweets(root) {
+  const slots = root.querySelectorAll(".tweet-slot");
+  if (!slots.length) return;
+
+  if (!window.twttr) {
+    const s = document.createElement("script");
+    s.src = "https://platform.twitter.com/widgets.js";
+    s.async = true;
+    window.twttr = { _e: [], ready(f) { this._e.push(f); } };
+    document.head.appendChild(s);
+  }
+
+  window.twttr.ready(tw => slots.forEach(slot => {
+    tw.widgets.createTweet(slot.dataset.id, slot, { theme: "dark", align: "center" })
+      .then(el => { if (el) slot.querySelector("a")?.remove(); });
+  }));
+}
